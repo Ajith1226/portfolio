@@ -1,476 +1,57 @@
 // ===================================
-// ULTRA-ADVANCED PORTFOLIO V3
-// GSAP | Canvas | Magnetic Effects
+// MEDIUM-LEVEL PORTFOLIO - JAVASCRIPT
+// Clean Animations | Essential Features
 // ===================================
 
-// ========== CANVAS ANIMATED BACKGROUND ==========
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas.getContext('2d');
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedX = Math.random() * 2 - 1;
-        this.speedY = Math.random() * 2 - 1;
-        this.color = ['#9333EA', '#EC4899', '#06B6D4'][Math.floor(Math.random() * 3)];
-    }
-
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
-        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
-    }
-
-    draw() {
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-}
-
-const particlesArray = [];
-const numberOfParticles = 50;
-
-for (let i = 0; i < numberOfParticles; i++) {
-    particlesArray.push(new Particle());
-}
-
-function animateCanvas() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let i = 0; i < particlesArray.length; i++) {
-        particlesArray[i].update();
-        particlesArray[i].draw();
-
-        for (let j = i; j < particlesArray.length; j++) {
-            const dx = particlesArray[i].x - particlesArray[j].x;
-            const dy = particlesArray[i].y - particlesArray[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < 100) {
-                ctx.strokeStyle = particlesArray[i].color + '20';
-                ctx.lineWidth = 0.5;
-                ctx.beginPath();
-                ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
-                ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
-                ctx.stroke();
-            }
-        }
-    }
-
-    requestAnimationFrame(animateCanvas);
-}
-
-animateCanvas();
-
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
-
-// ========== PARTICLES.JS INITIALIZATION ==========
-particlesJS('particles-js', {
-    particles: {
-        number: {
-            value: 80,
-            density: {
-                enable: true,
-                value_area: 800
-            }
-        },
-        color: {
-            value: ['#9333EA', '#EC4899', '#06B6D4']
-        },
-        shape: {
-            type: 'circle'
-        },
-        opacity: {
-            value: 0.5,
-            random: true,
-            anim: {
-                enable: true,
-                speed: 1,
-                opacity_min: 0.1,
-                sync: false
-            }
-        },
-        size: {
-            value: 3,
-            random: true,
-            anim: {
-                enable: true,
-                speed: 2,
-                size_min: 0.1,
-                sync: false
-            }
-        },
-        line_linked: {
-            enable: true,
-            distance: 150,
-            color: '#9333EA',
-            opacity: 0.2,
-            width: 1
-        },
-        move: {
-            enable: true,
-            speed: 2,
-            direction: 'none',
-            random: false,
-            straight: false,
-            out_mode: 'out',
-            bounce: false,
-            attract: {
-                enable: true,
-                rotateX: 600,
-                rotateY: 1200
-            }
-        }
-    },
-    interactivity: {
-        detect_on: 'canvas',
-        events: {
-            onhover: {
-                enable: true,
-                mode: 'grab'
-            },
-            onclick: {
-                enable: true,
-                mode: 'push'
-            },
-            resize: true
-        },
-        modes: {
-            grab: {
-                distance: 140,
-                line_linked: {
-                    opacity: 0.5
-                }
-            },
-            push: {
-                particles_nb: 4
-            }
-        }
-    },
-    retina_detect: true
-});
-
-// ========== GSAP SCROLL ANIMATIONS ==========
-gsap.registerPlugin(ScrollTrigger);
-
-// Animate section headers
-gsap.utils.toArray('.section-header').forEach(header => {
-    gsap.from(header, {
-        scrollTrigger: {
-            trigger: header,
-            start: 'top 80%',
-            end: 'bottom 20%',
-            toggleActions: 'play none none reverse'
-        },
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-    });
-});
-
-// Animate cards with stagger
-gsap.utils.toArray('.card-3d, .skill-card').forEach((card, index) => {
-    gsap.from(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-        },
-        y: 80,
-        opacity: 0,
-        duration: 0.8,
-        delay: index * 0.1,
-        ease: 'power2.out'
-    });
-});
-
-// Animate flip cards
-gsap.utils.toArray('.flip-card').forEach((card, index) => {
-    gsap.from(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-        },
-        scale: 0.8,
-        opacity: 0,
-        rotationY: 90,
-        duration: 1,
-        delay: index * 0.2,
-        ease: 'back.out(1.7)'
-    });
-});
-
-// Animate timeline items
-gsap.utils.toArray('.timeline-item').forEach((item, index) => {
-    const direction = index % 2 === 0 ? -100 : 100;
-    gsap.from(item, {
-        scrollTrigger: {
-            trigger: item,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse'
-        },
-        x: direction,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-    });
-});
-
-// ========== ENHANCED CUSTOM CURSOR ==========
-const cursor = document.querySelector('.cursor');
-const cursorFollower = document.querySelector('.cursor-follower');
-
-let mouseX = 0, mouseY = 0;
-let cursorX = 0, cursorY = 0;
-let followerX = 0, followerY = 0;
-
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
-
-function animateCursor() {
-    cursorX += (mouseX - cursorX) * 0.3;
-    cursorY += (mouseY - cursorY) * 0.3;
-
-    followerX += (mouseX - followerX) * 0.1;
-    followerY += (mouseY - followerY) * 0.1;
-
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-
-    cursorFollower.style.left = followerX + 'px';
-    cursorFollower.style.top = followerY + 'px';
-
-    requestAnimationFrame(animateCursor);
-}
-
-animateCursor();
-
-// Cursor effects
-const hoverElements = document.querySelectorAll('a, button, .card-3d, .skill-card, .flip-card, input, textarea');
-hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
-});
-
-document.addEventListener('mousedown', () => cursor.classList.add('click'));
-document.addEventListener('mouseup', () => cursor.classList.remove('click'));
-
-// ========== MAGNETIC BUTTON EFFECT ==========
-const magneticButtons = document.querySelectorAll('.btn, .social-icon');
-
-magneticButtons.forEach(button => {
-    button.addEventListener('mousemove', (e) => {
-        const rect = button.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-
-        const distance = Math.sqrt(x * x + y * y);
-        const maxDistance = 50;
-
-        if (distance < maxDistance) {
-            const strength = (maxDistance - distance) / maxDistance;
-            const moveX = x * strength * 0.3;
-            const moveY = y * strength * 0.3;
-
-            gsap.to(button, {
-                x: moveX,
-                y: moveY,
-                duration: 0.3,
-                ease: 'power2.out'
-            });
-        }
-    });
-
-    button.addEventListener('mouseleave', () => {
-        gsap.to(button, {
-            x: 0,
-            y: 0,
-            duration: 0.5,
-            ease: 'elastic.out(1, 0.3)'
-        });
-    });
-});
-
 // ========== SCROLL PROGRESS BAR ==========
-const scrollProgress = document.querySelector('.scroll-progress');
+function updateScrollProgress() {
+    const scrollProgress = document.querySelector('.scroll-progress');
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = (window.scrollY / scrollHeight) * 100;
+    scrollProgress.style.width = `${scrolled}%`;
+}
 
-window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-    scrollProgress.style.width = scrollPercent + '%';
-});
+window.addEventListener('scroll', updateScrollProgress);
 
 // ========== DARK/LIGHT MODE TOGGLE ==========
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
-const body = document.body;
 
+// Load saved theme
 const savedTheme = localStorage.getItem('theme') || 'dark';
-body.setAttribute('data-theme', savedTheme);
+html.setAttribute('data-theme', savedTheme);
 updateThemeIcon(savedTheme);
 
 themeToggle.addEventListener('click', () => {
-    const currentTheme = body.getAttribute('data-theme');
+    const currentTheme = html.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-    body.setAttribute('data-theme', newTheme);
+    html.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
     updateThemeIcon(newTheme);
-    updateParticlesColor(newTheme);
-
-    // Animate theme change
-    gsap.to(body, {
-        duration: 0.5,
-        ease: 'power2.inOut'
-    });
 });
 
 function updateThemeIcon(theme) {
     const icon = themeToggle.querySelector('i');
-    if (theme === 'dark') {
-        icon.className = 'fas fa-sun';
-    } else {
-        icon.className = 'fas fa-moon';
-    }
+    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
-
-function updateParticlesColor(theme) {
-    if (window.pJSDom && window.pJSDom[0]) {
-        const colors = theme === 'dark'
-            ? ['#9333EA', '#EC4899', '#06B6D4']
-            : ['#7C3AED', '#DB2777', '#0891B2'];
-        window.pJSDom[0].pJS.particles.color.value = colors;
-    }
-}
-
-// ========== SMOOTH SCROLL NAVIGATION ==========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            gsap.to(window, {
-                duration: 1,
-                scrollTo: {
-                    y: target,
-                    offsetY: 80
-                },
-                ease: 'power3.inOut'
-            });
-            navLinks.classList.remove('active');
-            mobileIcon.classList.remove('fa-times');
-            mobileIcon.classList.add('fa-bars');
-        }
-    });
-});
-
-// ========== ACTIVE NAV LINK ON SCROLL ==========
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelector('.nav-links');
-const navItems = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href') === `#${current}`) {
-            item.classList.add('active');
-        }
-    });
-});
-
-// ========== MOBILE MENU TOGGLE ==========
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-const mobileIcon = mobileMenuBtn.querySelector('i');
-
-mobileMenuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-
-    if (navLinks.classList.contains('active')) {
-        mobileIcon.classList.remove('fa-bars');
-        mobileIcon.classList.add('fa-times');
-        gsap.from('.nav-links a', {
-            x: -50,
-            opacity: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'power2.out'
-        });
-    } else {
-        mobileIcon.classList.remove('fa-times');
-        mobileIcon.classList.add('fa-bars');
-    }
-});
-
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.navbar')) {
-        navLinks.classList.remove('active');
-        mobileIcon.classList.remove('fa-times');
-        mobileIcon.classList.add('fa-bars');
-    }
-});
-
-// ========== SCROLL TO TOP BUTTON ==========
-const scrollTopBtn = document.getElementById('scrollTop');
-
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-        gsap.to(scrollTopBtn, { opacity: 1, visibility: 'visible', duration: 0.3 });
-        scrollTopBtn.classList.add('visible');
-    } else {
-        gsap.to(scrollTopBtn, { opacity: 0, visibility: 'hidden', duration: 0.3 });
-        scrollTopBtn.classList.remove('visible');
-    }
-});
-
-scrollTopBtn.addEventListener('click', () => {
-    gsap.to(window, {
-        duration: 1.5,
-        scrollTo: { y: 0 },
-        ease: 'power3.inOut'
-    });
-});
 
 // ========== TYPING ANIMATION ==========
-const typingText = document.getElementById('typingText');
 const roles = [
     'Data Analyst',
     'Data Scientist',
-    'ML Engineer',
-    'GenAI Enthusiast',
-    'Python Developer'
+    'Python Developer',
+    'ML Enthusiast',
+    'GenAI Explorer'
 ];
 
 let roleIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
-let typingSpeed = 100;
+const typingText = document.getElementById('typingText');
+const typingSpeed = 100;
+const deletingSpeed = 50;
+const pauseTime = 2000;
 
 function typeRole() {
     const currentRole = roles[roleIndex];
@@ -478,302 +59,353 @@ function typeRole() {
     if (isDeleting) {
         typingText.textContent = currentRole.substring(0, charIndex - 1);
         charIndex--;
-        typingSpeed = 50;
     } else {
         typingText.textContent = currentRole.substring(0, charIndex + 1);
         charIndex++;
-        typingSpeed = 100;
     }
 
+    let timeout = isDeleting ? deletingSpeed : typingSpeed;
+
     if (!isDeleting && charIndex === currentRole.length) {
+        timeout = pauseTime;
         isDeleting = true;
-        typingSpeed = 2000;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
-        typingSpeed = 500;
     }
 
-    setTimeout(typeRole, typingSpeed);
+    setTimeout(typeRole, timeout);
 }
 
-window.addEventListener('load', () => {
-    setTimeout(typeRole, 1000);
-});
+// Start typing animation
+setTimeout(typeRole, 1000);
 
-// ========== COUNTER ANIMATION FOR STATISTICS ==========
-const statNumbers = document.querySelectorAll('.stat-number');
+// ========== COUNTER ANIMATIONS ==========
+function animateCounter(element) {
+    const target = parseInt(element.getAttribute('data-count'));
+    const duration = 2000;
+    const increment = target / (duration / 16);
+    let current = 0;
 
-const observerOptions = {
-    threshold: 0.5
-};
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current);
+        }
+    }, 16);
+}
 
-const statsObserver = new IntersectionObserver((entries) => {
+// ========== SKILL BAR ANIMATIONS ==========
+function animateSkillBars(entries, observer) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const target = parseInt(entry.target.getAttribute('data-target'));
-            gsap.to(entry.target, {
-                innerHTML: target,
-                duration: 2,
-                snap: { innerHTML: 1 },
-                ease: 'power1.inOut'
-            });
-            statsObserver.unobserve(entry.target);
+            const skillProgress = entry.target;
+            const progress = skillProgress.getAttribute('data-progress');
+            skillProgress.style.width = `${progress}%`;
+            observer.unobserve(skillProgress);
         }
     });
-}, observerOptions);
+}
 
-statNumbers.forEach(stat => statsObserver.observe(stat));
+const skillObserver = new IntersectionObserver(animateSkillBars, {
+    threshold: 0.5
+});
 
-// ========== SKILL BAR ANIMATION ==========
-const skillItems = document.querySelectorAll('.skill-item');
+document.querySelectorAll('.skill-progress').forEach(skill => {
+    skillObserver.observe(skill);
+});
 
-const skillObserver = new IntersectionObserver((entries) => {
+// ========== SCROLL REVEAL ANIMATIONS ==========
+function revealOnScroll(entries, observer) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('animate');
-            const progressBar = entry.target.querySelector('.skill-progress');
-            const width = progressBar.style.getPropertyValue('--skill-width');
-            gsap.to(progressBar, {
-                width: width,
-                duration: 1.5,
-                ease: 'power2.out'
+            const delay = entry.target.getAttribute('data-delay') || 0;
+            setTimeout(() => {
+                entry.target.classList.add('revealed');
+            }, delay);
+            observer.unobserve(entry.target);
+        }
+    });
+}
+
+const revealObserver = new IntersectionObserver(revealOnScroll, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('[data-reveal]').forEach(element => {
+    revealObserver.observe(element);
+});
+
+// ========== COUNTER ANIMATION ON SCROLL ==========
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counters = entry.target.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                if (!counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    animateCounter(counter);
+                }
             });
-            skillObserver.unobserve(entry.target);
+            counterObserver.unobserve(entry.target);
         }
     });
 }, { threshold: 0.5 });
 
-skillItems.forEach(item => skillObserver.observe(item));
+const statsGrid = document.querySelector('.stats-grid');
+if (statsGrid) {
+    counterObserver.observe(statsGrid);
+}
 
-// ========== 3D CARD TILT EFFECT ==========
-const cards3d = document.querySelectorAll('.card-3d, .skill-card');
+// ========== SMOOTH SCROLL FOR NAVIGATION ==========
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+            const targetPosition = target.offsetTop - navbarHeight;
 
-cards3d.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        gsap.to(card, {
-            rotationX: rotateX,
-            rotationY: rotateY,
-            transformPerspective: 1000,
-            duration: 0.5,
-            ease: 'power2.out'
-        });
-    });
-
-    card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-            rotationX: 0,
-            rotationY: 0,
-            duration: 0.5,
-            ease: 'power2.out'
-        });
+            // Close mobile menu if open
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('active');
+        }
     });
 });
 
-// ========== CONTACT FORM HANDLING ==========
+// ========== MOBILE MENU TOGGLE ==========
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const navMenu = document.getElementById('navMenu');
+
+mobileMenuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    const icon = mobileMenuToggle.querySelector('i');
+    icon.className = navMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+});
+
+// ========== SCROLL TO TOP BUTTON ==========
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+        scrollTopBtn.classList.add('visible');
+    } else {
+        scrollTopBtn.classList.remove('visible');
+    }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// ========== NAVBAR BACKGROUND ON SCROLL ==========
+const navbar = document.querySelector('.navbar');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+        navbar.style.background = html.getAttribute('data-theme') === 'dark'
+            ? 'rgba(15, 23, 42, 0.95)'
+            : 'rgba(248, 250, 252, 0.95)';
+        navbar.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)';
+    } else {
+        navbar.style.background = html.getAttribute('data-theme') === 'dark'
+            ? 'rgba(15, 23, 42, 0.8)'
+            : 'rgba(248, 250, 252, 0.8)';
+        navbar.style.boxShadow = 'none';
+    }
+});
+
+// ========== FORM VALIDATION & SUBMISSION ==========
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const formData = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
         message: document.getElementById('message').value
     };
 
-    if (!formData.name || !formData.email || !formData.message) {
-        showNotification('Please fill in all fields', 'error');
-        return;
-    }
-
+    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
         showNotification('Please enter a valid email address', 'error');
         return;
     }
 
-    showNotification('Message sent successfully! I\'ll get back to you soon. 🚀', 'success');
-    contactForm.reset();
+    // Show loading state
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
+    submitBtn.disabled = true;
 
-    console.log('Form data:', formData);
+    // Simulate form submission (replace with actual backend call)
+    setTimeout(() => {
+        showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
+        contactForm.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 1500);
 });
 
 // ========== NOTIFICATION SYSTEM ==========
 function showNotification(message, type = 'success') {
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        gsap.to(existingNotification, {
-            x: 500,
-            opacity: 0,
-            duration: 0.3,
-            onComplete: () => existingNotification.remove()
-        });
+    // Remove existing notification
+    const existing = document.querySelector('.notification');
+    if (existing) {
+        existing.remove();
     }
 
     const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
+    notification.className = `notification notification-${type}`;
     notification.innerHTML = `
     <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
     <span>${message}</span>
   `;
 
-    const bgGradient = type === 'success'
-        ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-        : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
-
-    notification.style.cssText = `
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    background: ${bgGradient};
-    color: white;
-    padding: 1.25rem 1.75rem;
-    border-radius: 1rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    z-index: 10000;
-    max-width: 400px;
-    font-weight: 600;
-    transform: translateX(500px);
-  `;
-
     document.body.appendChild(notification);
 
-    gsap.to(notification, {
-        x: 0,
-        duration: 0.5,
-        ease: 'back.out(1.7)'
+    // Add styles
+    Object.assign(notification.style, {
+        position: 'fixed',
+        top: '100px',
+        right: '20px',
+        padding: '1rem 1.5rem',
+        background: type === 'success' ? '#10B981' : '#EF4444',
+        color: 'white',
+        borderRadius: '12px',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.75rem',
+        zIndex: '10000',
+        animation: 'slideIn 0.3s ease-out',
+        fontSize: '0.95rem',
+        fontWeight: '600'
     });
 
+    // Auto remove after 4 seconds
     setTimeout(() => {
-        gsap.to(notification, {
-            x: 500,
-            opacity: 0,
-            duration: 0.3,
-            onComplete: () => notification.remove()
-        });
-    }, 5000);
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 4000);
 }
 
-// ========== NAVBAR BACKGROUND ON SCROLL ==========
-const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.style.background = body.getAttribute('data-theme') === 'dark'
-            ? 'rgba(15, 23, 42, 0.95)'
-            : 'rgba(248, 250, 252, 0.95)';
-        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.background = body.getAttribute('data-theme') === 'dark'
-            ? 'rgba(15, 23, 42, 0.7)'
-            : 'rgba(248, 250, 252, 0.7)';
-        navbar.style.boxShadow = 'none';
+// Add notification animations
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes slideIn {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
     }
-});
-
-// ========== PARALLAX EFFECT FOR HERO ==========
-const hero = document.querySelector('.hero');
-
-gsap.to(hero, {
-    scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-    },
-    y: 300,
-    opacity: 0.3
-});
-
-// ========== ACCESSIBILITY ==========
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        navLinks.classList.remove('active');
-        mobileIcon.classList.remove('fa-times');
-        mobileIcon.classList.add('fa-bars');
+    to {
+      transform: translateX(0);
+      opacity: 1;
     }
-});
+  }
+  
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+  }
+  
+  .nav-menu.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  @media (min-width: 969px) {
+    .nav-menu.active {
+      display: flex !important;
+      flex-direction: row !important;
+      position: static !important;
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+  }
+`;
+document.head.appendChild(style);
 
-// ========== CONSOLE MESSAGES ==========
-console.log('%c🚀 ULTRA-ADVANCED PORTFOLIO V3', 'color: #9333EA; font-size: 28px; font-weight: bold; text-shadow: 3px 3px 6px rgba(0,0,0,0.4);');
-console.log('%c✨ Features: GSAP Animations, Canvas Background, Magnetic Buttons, 3D Effects', 'color: #06B6D4; font-size: 16px; font-weight: 600;');
-console.log('%c💎 Built with cutting-edge web technologies', 'color: #EC4899; font-size: 14px;');
+// ========== ACTIVE NAV LINK HIGHLIGHTING ==========
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function highlightNavLink() {
+    const scrollY = window.scrollY;
+
+    sections.forEach(section => {
+        const sectionHeight = section.offsetHeight;
+        const sectionTop = section.offsetTop - 100;
+        const sectionId = section.getAttribute('id');
+
+        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+}
+
+window.addEventListener('scroll', highlightNavLink);
+
+// Add active link style
+const activeStyle = document.createElement('style');
+activeStyle.textContent = `
+  .nav-link.active {
+    color: var(--primary-purple) !important;
+  }
+  
+  .nav-link.active::after {
+    width: 100% !important;
+  }
+`;
+document.head.appendChild(activeStyle);
 
 // ========== PAGE LOAD ANIMATION ==========
 window.addEventListener('load', () => {
-    gsap.from(body, {
-        opacity: 0,
-        duration: 1,
-        ease: 'power2.out'
-    });
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
 
-    gsap.from('.hero-title', {
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        delay: 0.3,
-        ease: 'power3.out'
-    });
-
-    gsap.from('.hero-subtitle', {
-        y: 80,
-        opacity: 0,
-        duration: 1,
-        delay: 0.5,
-        ease: 'power3.out'
-    });
-
-    gsap.from('.hero-description', {
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        delay: 0.7,
-        ease: 'power3.out'
-    });
-
-    gsap.from('.hero-buttons .btn', {
-        scale: 0,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.9,
-        stagger: 0.2,
-        ease: 'back.out(1.7)'
-    });
-
-    gsap.from('.social-icon', {
-        scale: 0,
-        rotation: 360,
-        opacity: 0,
-        duration: 0.8,
-        delay: 1.2,
-        stagger: 0.1,
-        ease: 'back.out(1.7)'
-    });
-
-    console.log('%c✅ Portfolio loaded with GSAP animations!', 'color: #10b981; font-size: 16px; font-weight: bold;');
+    setTimeout(() => {
+        document.body.style.opacity = '1';
+    }, 100);
 });
 
-// ========== PERFORMANCE OPTIMIZATION ==========
-let scrollTimeout;
-window.addEventListener('scroll', () => {
-    if (scrollTimeout) {
-        window.cancelAnimationFrame(scrollTimeout);
-    }
-    scrollTimeout = window.requestAnimationFrame(() => {
-        // Optimized scroll operations
-    });
-}, { passive: true });
+// ========== CONSOLE MESSAGE ==========
+console.log('%c👋 Hello! Thanks for checking out my portfolio!', 'color: #9333EA; font-size: 20px; font-weight: bold;');
+console.log('%cInterested in the code? Check out the GitHub repo!', 'color: #06B6D4; font-size: 14px;');
+console.log('%chttps://github.com/ajithreddy1226', 'color: #EC4899; font-size: 14px;');
